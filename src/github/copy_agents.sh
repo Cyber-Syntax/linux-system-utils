@@ -4,8 +4,8 @@
 # to my personal github repo because I have some customizations there.
 #
 #
-# Global repo: ~/Documents/global-repos/awesome-copilot
-# My github repo: ~/Documents/my-repos/copilot-instructions
+# Global repo: ~/Documents/repositories/global-repos/awesome-copilot
+# My github repo: ~/Documents/repositories/my-repos/copilot-instructions
 #
 # Agents to copy:
 # ├── instructions/
@@ -80,8 +80,8 @@
 set -euo pipefail
 
 # Repository paths
-readonly AWESOME_COPILOT_REPO_PATH="$HOME/Documents/global-repos/awesome-copilot"
-readonly MY_GITHUB_REPO_PATH="$HOME/Documents/my-repos/copilot-instructions"
+readonly AWESOME_COPILOT_REPO_PATH="$HOME/Documents/repositories/global-repos/awesome-copilot"
+readonly MY_GITHUB_REPO_PATH="$HOME/Documents/repositories/my-repos/copilot-instructions"
 
 # Files to copy organized by directory
 readonly INSTRUCTION_FILES=(

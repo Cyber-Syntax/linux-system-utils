@@ -259,9 +259,11 @@ update_paru() {
 
 # Function to update the qtile widget if qtile is available
 update_qtile_widget() {
-  # best-effort: tell qtile to immediately poll the widget
-  if command -v qtile >/dev/null 2>&1; then
-    if ! qtile cmd-obj -o widget arch-package-manager -f force_update; then
+  # qtile is optional; only talk to it if it's actually running
+  local socket="${XDG_CACHE_HOME:-$HOME/.cache}/qtile/qtilesocket.${DISPLAY:-:0}"
+
+  if command -v qtile >/dev/null 2>&1 && [[ -S "$socket" ]]; then
+    if ! qtile cmd-obj -o widget arch-package-manager -f force_update 2>/dev/null; then
       echo "Note: Failed to update qtile widget. This is optional and does not affect the update."
     fi
   fi

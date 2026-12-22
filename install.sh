@@ -128,6 +128,7 @@ install_binaries() {
   local clean_sp_backups_src="${INSTALL_DIR}/system/maintenance/clean-sp-backups.sh"
   local gc_cache_src="${INSTALL_DIR}/system/maintenance/gc_cache.sh"
   local run_llama="${INSTALL_DIR}/automation/run_llama.sh"
+  local repo_check_src="${INSTALL_DIR}/github/repo_check.sh"
 
   if [[ -f "$scrap_src" ]]; then
     copy_script "$scrap_src" "${BIN_DIR}/scrap"
@@ -169,6 +170,13 @@ install_binaries() {
     log_success "Installed run_llama command to: ${BIN_DIR}/run_llama"
   else
     log_warn "run_llama.sh not found in installation directory"
+  fi
+
+  if [[ -f "$repo_check_src" ]]; then
+    copy_script "$repo_check_src" "${BIN_DIR}/repo_check"
+    log_success "Installed repo_check command to: ${BIN_DIR}/repo_check"
+  else
+    log_warn "repo_check.sh not found in installation directory"
   fi
 }
 

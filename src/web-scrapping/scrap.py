@@ -65,9 +65,7 @@ def parse_args(argv: list[str]) -> tuple[str, Optional[str]]:
         "converts it to Markdown, and saves it to a file."
     )
     parser.add_argument("url", help="The URL to scrape")
-    parser.add_argument(
-        "output_file", nargs="?", help="Optional output file path"
-    )
+    parser.add_argument("output_file", nargs="?", help="Optional output file path")
     args = parser.parse_args(argv[1:])
     return args.url, args.output_file
 
